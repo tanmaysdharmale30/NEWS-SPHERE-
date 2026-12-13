@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">National Desk: Policy • Economy • Infrastructure • Science</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link active">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main India News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>India News</h1>
+      <p>Major national headlines, union government policies, railway corridors, and tech initiatives across India.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead India Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80" alt="National Health Mission" />
+        <div class="lead-content">
+          <span class="badge green">National Health</span>
+          <h1><a href="article4.html">National Health Mission Expands Digital Tele-Clinics Across 400 Districts</a></h1>
+          <p>The Union Health Ministry announced a nationwide rollout of AI-assisted diagnostic kiosks and 24/7 specialist tele-consultation centers for rural and semi-urban hospitals.</p>
+          <div class="meta">
+            <span>By NewsSphere National Bureau • New Delhi</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending India Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=400&q=80" alt="Team India Cricket" />
+          <div>
+            <span class="badge blue">National Sports</span>
+            <h3><a href="article2.html">Team India Announces Squad for Upcoming Home Test & ODI Series</a></h3>
+            <div class="meta"><span>BCCI Desk • 2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=400&q=80" alt="Indian Railways" />
+          <div>
+            <span class="badge">Infrastructure</span>
+            <h3><a href="business.html">Indian Railways Approves 15 New Semi-High-Speed Intercity Corridors</a></h3>
+            <div class="meta"><span>Transport • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" alt="India Semiconductor" />
+          <div>
+            <span class="badge">Digital India</span>
+            <h3><a href="technology.html">India Semiconductor Mission Clears Three New Chip Packaging Plants</a></h3>
+            <div class="meta"><span>Tech Desk • 4 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Zone-Wise National Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>West & Central India</h2>
+          <a href="maharashtra.html" class="view-all">Maharashtra →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="maharashtra.html">Western Freight Corridor Boosts Industrial Exports Across Maharashtra & Gujarat</a></h4>
+          <div class="meta"><span>Mumbai / Ahmedabad</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">Solar Park Expansion Accelerates Clean Power Supply in Central India</a></h4>
+          <div class="meta"><span>Nagpur / Indore</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>North & East India</h2>
+          <a href="politics.html" class="view-all">Politics →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="politics.html">Union Cabinet Reviews 2027 National Highway & Logistics Budget</a></h4>
+          <div class="meta"><span>New Delhi</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="education.html">IIT & NIT Consortium Launches Joint National AI Skilling Portal</a></h4>
+          <div class="meta"><span>Kolkata / Kanpur</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>South India</h2>
+          <a href="technology.html" class="view-all">Tech →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">Bengaluru & Hyderabad Deep-Tech Startups Lead Q4 Patent Filings</a></h4>
+          <div class="meta"><span>Bengaluru</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">Chennai Port Introduces Automated Green Cargo Handling Terminals</a></h4>
+          <div class="meta"><span>Chennai</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

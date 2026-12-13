@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pune City News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Pune & PCMC Desk: Metro • IT Parks • Education • Civic Updates</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link active">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main Pune News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Pune & PCMC News</h1>
+      <p>Local updates across Shivajinagar, Hinjawadi, Akurdi, Nigdi, Kothrud, Hadapsar, and Pimpri-Chinchwad.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Pune Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80" alt="Pune AI and Semiconductor Park" />
+        <div class="lead-content">
+          <span class="badge blue">Pune Tech & IT</span>
+          <h1><a href="article3.html">New AI & Semiconductor R&D Park Inaugurated Near Hinjawadi–PCMC Corridor</a></h1>
+          <p>The state-backed innovation hub will house over 60 deep-tech startups, robotics testing labs, and industry-academia incubation centers for engineering students.</p>
+          <div class="meta">
+            <span>By NewsSphere Pune Bureau • Hinjawadi / Akurdi</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Pune Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=400&q=80" alt="Pune Metro & PMPML" />
+          <div>
+            <span class="badge">Transit & Metro</span>
+            <h3><a href="article1.html">PCMC–Swargate Metro & PMPML Feeder Bus Integration Cuts Peak Commute Time</a></h3>
+            <div class="meta"><span>Nigdi–Swargate • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80" alt="Pune Engineering Hackathon" />
+          <div>
+            <span class="badge green">Campus & Tech</span>
+            <h3><a href="education.html">Pune Engineering Colleges Host Inter-Collegiate Web & AI Hackathon 2026</a></h3>
+            <div class="meta"><span>Akurdi / Shivajinagar • 2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=400&q=80" alt="Pune-Lonavala Suburban Rail" />
+          <div>
+            <span class="badge">Suburban Rail</span>
+            <h3><a href="maharashtra.html">Pune Junction–Lonavala Local Train Track Quadrupling Survey Enters Final Stage</a></h3>
+            <div class="meta"><span>Railway Desk • 3 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Area-Wise Pune & PCMC Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>PCMC & Akurdi–Nigdi</h2>
+          <a href="technology.html" class="view-all">Tech Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">PCMC Smart City Launches Automated Traffic Signal Sync on Old Mumbai–Pune Highway</a></h4>
+          <div class="meta"><span>Akurdi / Chinchwad</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">Chakan & Talegaon Auto-EV Component Plants Expand Export Production</a></h4>
+          <div class="meta"><span>PCMC Industrial Belt</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Central Pune & Kothrud</h2>
+          <a href="education.html" class="view-all">Education →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="education.html">Savitribai Phule Pune University Announces Digital Skill-Credit Workshops</a></h4>
+          <div class="meta"><span>Ganeshkhind</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="health.html">PMC Opens New Evening Polyclinics & Diagnostic Labs in Kothrud and Deccan</a></h4>
+          <div class="meta"><span>Central Pune</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>East Pune (Hadapsar & Kharadi)</h2>
+          <a href="business.html" class="view-all">Business →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">Kharadi & Magarpatta IT Parks Record Strong Q4 Global Capability Center Hiring</a></h4>
+          <div class="meta"><span>East Pune</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="sports.html">Balewadi Sports Complex Prepares to Host National Youth Athletics Championship</a></h4>
+          <div class="meta"><span>Balewadi</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

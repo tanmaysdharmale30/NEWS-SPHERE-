@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health & Wellness News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Health & Wellness Desk: Public Health • Medical Research • Nutrition • Fitness</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html" class="active">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main Health News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Health & Wellness</h1>
+      <p>Updates on national health initiatives, hospital infrastructure, medical breakthroughs, and preventive care.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Health Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80" alt="Digital Tele-Clinics and Healthcare" />
+        <div class="lead-content">
+          <span class="badge green">Public Health</span>
+          <h1><a href="article4.html">National Health Mission Expands Digital Tele-Clinics Across 400 Districts</a></h1>
+          <p>AI-assisted diagnostic kiosks and 24/7 specialist tele-consultation centers are being integrated with district hospitals to cut patient wait times and improve rural specialist access.</p>
+          <div class="meta">
+            <span>By NewsSphere Health Desk • New Delhi</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Health Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400&q=80" alt="Hospital Diagnostics" />
+          <div>
+            <span class="badge blue">City Healthcare</span>
+            <h3><a href="pune.html">PMC & PCMC Launch Evening Polyclinics and Free Winter Screening Drives</a></h3>
+            <div class="meta"><span>Pune / PCMC • 2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=400&q=80" alt="Medical Biotech Research" />
+          <div>
+            <span class="badge">Medical Research</span>
+            <h3><a href="world.html">Global Biotech Consortium Unveils Solar-Powered Vaccine Cold-Chain Units</a></h3>
+            <div class="meta"><span>Global Health • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&q=80" alt="Nutrition and Wellness" />
+          <div>
+            <span class="badge green">Preventive Care</span>
+            <h3><a href="india.html">ICMR Releases Updated Digital Screen-Time & Workplace Ergonomics Advisory</a></h3>
+            <div class="meta"><span>Wellness • 2 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sub-Section Health Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Maharashtra & City Clinics</h2>
+          <a href="maharashtra.html" class="view-all">Maharashtra →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="mumbai.html">BMC Deploys Mobile Air-Quality & Respiratory Checkup Vans Across Mumbai Wards</a></h4>
+          <div class="meta"><span>Mumbai</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="maharashtra.html">State Medical Colleges Add New Emergency Trauma & Neonatal Care Units</a></h4>
+          <div class="meta"><span>Nagpur / Pune</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>MedTech & Diagnostics</h2>
+          <a href="technology.html" class="view-all">Tech Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">Indian Startups Develop Low-Cost Portable ECG & Blood-Panel Analyzers</a></h4>
+          <div class="meta"><span>Bengaluru / Pune</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="india.html">ABHA Digital Health ID Integration Reaches Major Super-Specialty Hospitals</a></h4>
+          <div class="meta"><span>New Delhi</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Fitness & Nutrition</h2>
+          <a href="sports.html" class="view-all">Sports →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="pune.html">Winter Marathon & Cycling Clubs See Record Student Participation in Pune</a></h4>
+          <div class="meta"><span>Pune</span><span>2 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="india.html">Millet-Based Balanced Diet Programs Expanded Across University Hostels</a></h4>
+          <div class="meta"><span>National</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

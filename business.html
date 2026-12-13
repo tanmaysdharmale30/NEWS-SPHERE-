@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business & Economy News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Business Desk: Markets • Startups • FinTech • Industry & Trade</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html" class="active">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main Business News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Business & Economy</h1>
+      <p>Updates on Indian markets, FinTech innovation, industrial manufacturing, startups, and global trade.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Business Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" alt="Mumbai Financial Hub and Markets" />
+        <div class="lead-content">
+          <span class="badge green">Markets & FinTech</span>
+          <h1><a href="mumbai.html">India's Digital Payment & Cross-Border UPI Volume Hits New Quarterly Record</a></h1>
+          <p>Banking and FinTech leaders in Mumbai announced expanded instant settlement corridors across Asia and the Middle East, lowering remittance fees for MSMEs and exporters.</p>
+          <div class="meta">
+            <span>By NewsSphere Business Bureau • Mumbai</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Business Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=400&q=80" alt="Indian Startups" />
+          <div>
+            <span class="badge blue">Startups</span>
+            <h3><a href="pune.html">Pune & Bengaluru SaaS Startups Lead Enterprise AI Adoption in Q4</a></h3>
+            <div class="meta"><span>Pune / Bengaluru • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80" alt="EV Manufacturing" />
+          <div>
+            <span class="badge">Manufacturing</span>
+            <h3><a href="maharashtra.html">Chakan & Chhatrapati Sambhajinagar EV Clusters Boost Component Exports</a></h3>
+            <div class="meta"><span>Maharashtra • 2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" alt="Global Trade" />
+          <div>
+            <span class="badge green">Global Trade</span>
+            <h3><a href="world.html">Green Energy & Electronics Exports Drive India's Merchandise Trade Growth</a></h3>
+            <div class="meta"><span>New Delhi • 3 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sub-Section Business Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Banking & Markets</h2>
+          <a href="mumbai.html" class="view-all">Mumbai →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="mumbai.html">RBI Introduces New Digital Lending Transparency Norms for FinTech Apps</a></h4>
+          <div class="meta"><span>Mumbai</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="india.html">Domestic Institutional Inflows Keep Benchmark Indices Steady Amid Global Cues</a></h4>
+          <div class="meta"><span>Dalal Street</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Industry & MSMEs</h2>
+          <a href="maharashtra.html" class="view-all">Maharashtra →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="maharashtra.html">MIDC Rolls Out Single-Window Green Clearance Portal for Industrial Parks</a></h4>
+          <div class="meta"><span>Pune / Nagpur</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="pune.html">PCMC Engineering & Auto Ancillary Units Adopt Solar Rooftop Microgrids</a></h4>
+          <div class="meta"><span>Pimpri-Chinchwad</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Startups & Economy</h2>
+          <a href="technology.html" class="view-all">Tech Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">Deep-Tech Seed Funds Increase Allocation for Hardware & Agri-Tech Founders</a></h4>
+          <div class="meta"><span>Bengaluru / Pune</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="world.html">Global Supply Chain Diversification Positions India as Key Electronics Hub</a></h4>
+          <div class="meta"><span>International</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

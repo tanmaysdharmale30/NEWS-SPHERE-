@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Sports Desk: Cricket • Football • Athletics • Kabaddi • Badminton</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html" class="active">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main Sports News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Sports News</h1>
+      <p>Live match reports, cricket series updates, domestic tournaments, and international athletic milestones.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Sports Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=80" alt="India Cricket Match at Stadium" />
+        <div class="lead-content">
+          <span class="badge blue">Cricket Series</span>
+          <h1><a href="article2.html">India Clinches Thrilling Series Decider in Mumbai After Last-Over Finish</a></h1>
+          <p>A composed half-century in the middle order and disciplined death-over bowling helped India seal a memorable series victory in front of a packed Wankhede crowd.</p>
+          <div class="meta">
+            <span>By NewsSphere Sports Desk • Mumbai</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Sports Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=400&q=80" alt="Football League" />
+          <div>
+            <span class="badge">Football</span>
+            <h3><a href="world.html">Indian Super League Mid-Season Standings Tighten Ahead of Year-End Fixtures</a></h3>
+            <div class="meta"><span>Mumbai / Kolkata • 2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=400&q=80" alt="Balewadi Athletics Pune" />
+          <div>
+            <span class="badge green">Athletics</span>
+            <h3><a href="pune.html">Balewadi Sports Complex in Pune Selected to Host National Junior Track Trials</a></h3>
+            <div class="meta"><span>Pune • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=400&q=80" alt="Badminton Championship" />
+          <div>
+            <span class="badge blue">Badminton</span>
+            <h3><a href="india.html">Indian Doubles Pair Advances to Semifinals at Year-End BWF World Tour Finals</a></h3>
+            <div class="meta"><span>International • 2 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sub-Section Sports Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Cricket & Domestic</h2>
+          <a href="india.html" class="view-all">India Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="mumbai.html">Mumbai & Maharashtra Squads Announce Lineups for Vijay Hazare Trophy Knockouts</a></h4>
+          <div class="meta"><span>Mumbai / Pune</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="india.html">National Cricket Academy Introduces Biomechanics Lab for Fast Bowlers</a></h4>
+          <div class="meta"><span>Bengaluru</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Kabaddi & Maharashtra Sports</h2>
+          <a href="maharashtra.html" class="view-all">Maharashtra →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="maharashtra.html">Puneri Paltan & U Mumba Gear Up for High-Voltage Maharashtra Derby Clash</a></h4>
+          <div class="meta"><span>Pune / Mumbai</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="pune.html">State-Level Wrestling & Kho-Kho Championship Begins in Kolhapur</a></h4>
+          <div class="meta"><span>Western Maharashtra</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Global Sports</h2>
+          <a href="world.html" class="view-all">World Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="world.html">World Chess & Rapid Championship Announces Finalist Seedings</a></h4>
+          <div class="meta"><span>International</span><span>2 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="world.html">Grand Slam Tennis Organizers Unveil Updated 2027 Season Calendar</a></h4>
+          <div class="meta"><span>Melbourne / London</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

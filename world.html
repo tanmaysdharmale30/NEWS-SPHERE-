@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Global Desk: International Affairs • Diplomacy • Global Economy</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link active">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main World News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>World News</h1>
+      <p>Latest international developments, global summits, diplomacy, and cross-border breakthroughs.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead World Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80" alt="Global Clean Energy Summit" />
+        <div class="lead-content">
+          <span class="badge blue">Global Summit</span>
+          <h1><a href="article5.html">Global Clean Energy Summit Sets New 2030 Solar & Cross-Border Grid Targets</a></h1>
+          <p>Leaders from over 120 nations signed a joint framework to accelerate renewable power storage, green hydrogen trade, and resilient international electricity grids.</p>
+          <div class="meta">
+            <span>By NewsSphere International Desk • Geneva</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending World Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80" alt="Global Trade" />
+          <div>
+            <span class="badge">Global Economy</span>
+            <h3><a href="business.html">International Maritime Trade Routes Report Faster Digital Customs Clearance</a></h3>
+            <div class="meta"><span>Asia-Pacific • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=400&q=80" alt="Space Exploration" />
+          <div>
+            <span class="badge blue">Space & Science</span>
+            <h3><a href="technology.html">Joint International Lunar Relay Satellite Enters Final Orbit Testing</a></h3>
+            <div class="meta"><span>Science Desk • 4 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80" alt="Global Education" />
+          <div>
+            <span class="badge green">Global Policy</span>
+            <h3><a href="education.html">European & Asian Universities Expand Joint AI Research Fellowships for 2027</a></h3>
+            <div class="meta"><span>Europe • 2 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Region-Wise International Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Asia-Pacific</h2>
+          <a href="india.html" class="view-all">India Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">Semiconductor Supply Chain Alliance Announces New Regional R&D Hubs</a></h4>
+          <div class="meta"><span>Tokyo / Seoul</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">ASEAN Digital Payment Corridor Crosses Record Cross-Border Transactions</a></h4>
+          <div class="meta"><span>Singapore</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Europe & UK</h2>
+          <a href="politics.html" class="view-all">Politics →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">European Union Finalizes Next-Gen Data Privacy & AI Safety Standards</a></h4>
+          <div class="meta"><span>Brussels</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="sports.html">European Champions League Quarter-Final Fixtures Confirmed</a></h4>
+          <div class="meta"><span>London</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Americas & Middle East</h2>
+          <a href="business.html" class="view-all">Business →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="health.html">Global Biotech Consortium Launches Open-Source Vaccine Cold-Chain Tech</a></h4>
+          <div class="meta"><span>Boston</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">Middle East Sovereign Funds Boost Investments in Green Desalination Plants</a></h4>
+          <div class="meta"><span>Dubai</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

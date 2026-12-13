@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NewsSphere — Home</title>
+  <!-- External CSS File Linked -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Trusted Coverage: Pune • Mumbai • Maharashtra • India • World</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation -->
+ <div class="location-bar">
+  <span class="region-label">Regions:</span>
+  <a href="index.html" class="pill-link active">Home</a>
+  <a href="world.html" class="pill-link">World</a>
+  <a href="india.html" class="pill-link">India</a>
+  <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+  <a href="pune.html" class="pill-link">Pune</a>
+  <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html" class="active">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Breaking News Ticker -->
+  <div class="breaking-ticker">
+    <span class="breaking-label">BREAKING NEWS</span>
+    <marquee behavior="scroll" direction="left">
+      Maharashtra Metro expansion trial runs approved for Pune-Mumbai transit corridors • India launches nationwide high-speed digital health infrastructure • Team India announces squad for upcoming international test series.
+    </marquee>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1000&q=80" alt="Pune Mumbai Corridor" />
+        <div class="lead-content">
+          <span class="badge">Maharashtra</span>
+          <h1><a href="article1.html">Maharashtra Accelerates Pune-Mumbai Transit Corridor: Trial Runs Set for Next Week</a></h1>
+          <p>State infrastructure authorities confirmed that high-speed commuter rail connectivity between Pune and Mumbai will undergo final safety inspections before public rollout.</p>
+          <div class="meta">
+            <span>By NewsSphere Bureau • Pune / Mumbai</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=400&q=80" alt="Cricket Stadium" />
+          <div>
+            <span class="badge blue">Mumbai • Sports</span>
+            <h3><a href="article2.html">India Clinches Thrilling Series Victory at Wankhede Stadium</a></h3>
+            <div class="meta"><span>2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" alt="Pune IT Hub" />
+          <div>
+            <span class="badge">Pune • Tech</span>
+            <h3><a href="article3.html">New AI & Semiconductor Park Approved for Hinjawadi Phase 4</a></h3>
+            <div class="meta"><span>4 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80" alt="Healthcare" />
+          <div>
+            <span class="badge green">India • Health</span>
+            <h3><a href="article4.html">National Health Mission Expands Digital Tele-Clinics Across 400 Districts</a></h3>
+            <div class="meta"><span>3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" alt="Global Summit" />
+          <div>
+            <span class="badge blue">World</span>
+            <h3><a href="article5.html">Global Clean Energy Summit Sets New 2030 Solar & Grid Targets</a></h3>
+            <div class="meta"><span>3 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 Category Sections: Politics, Sports, Health -->
+    <section class="category-columns">
+
+      <!-- Politics Column -->
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Politics</h2>
+          <a href="politics.html" class="view-all">View All →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="politics.html">State Assembly Passes Key Urban Development & Smart City Bill</a></h4>
+          <div class="meta"><span>Maharashtra</span><span>2 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="politics.html">Union Cabinet Reviews New Infrastructure Outlay for 2027</a></h4>
+          <div class="meta"><span>India</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="politics.html">PMC Announces Green Mobility Budget for Pune Bus Fleet</a></h4>
+          <div class="meta"><span>Pune</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <!-- Sports Column -->
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Sports</h2>
+          <a href="sports.html" class="view-all">View All →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="sports.html">Indian Pacers Dominate Day 3 in Crucial Test Series Clash</a></h4>
+          <div class="meta"><span>India</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="sports.html">Pune Football Club Qualifies for National Super Cup Semi-Finals</a></h4>
+          <div class="meta"><span>Pune</span><span>2 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="sports.html">European Champions League Quarter-Final Draw Announced</a></h4>
+          <div class="meta"><span>World</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <!-- Health Column -->
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Health</h2>
+          <a href="health.html" class="view-all">View All →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="health.html">New Digital Health Guidelines Rolled Out for Government Hospitals</a></h4>
+          <div class="meta"><span>India</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="health.html">Mumbai Launches Free Winter Air-Quality Health Checkup Camps</a></h4>
+          <div class="meta"><span>Mumbai</span><span>2 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="health.html">Seasonal Wellness: 5 Doctor-Recommended Habits for Better Sleep</a></h4>
+          <div class="meta"><span>Health Guide</span><span>4 min read</span></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for local updates from Pune & Mumbai, state coverage from Maharashtra, and major national & global stories.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+          <li><a href="world.html">World News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- External JavaScript File Linked -->
+  <script src="script.js"></script>
+</body>
+</html>

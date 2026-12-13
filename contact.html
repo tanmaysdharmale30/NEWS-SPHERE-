@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Header Linked to Home Page -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="nav-actions">
+      <a href="index.html" class="home-btn">← Back to Home</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
+    </div>
+  </header>
+
+  <!-- Main Contact Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Contact Us</h1>
+      <p>Send a news tip, report an issue, or get in touch with the NewsSphere team.</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <!-- Contact Form -->
+      <div class="card">
+        <h2>Send a Message</h2>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="Enter your email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Reason for Contact *</label>
+            <select id="topic" required>
+              <option value="">-- Choose an option --</option>
+              <option value="News Tip">Send a Local / Breaking News Tip</option>
+              <option value="Correction">Report a Correction</option>
+              <option value="Feedback">General Feedback</option>
+              <option value="Other">Other Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message</button>
+          <div id="statusMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <!-- Office & Editorial Details -->
+      <div class="card">
+        <h2>Editorial & Office Info</h2>
+
+        <div class="info-block">
+          <h3>Editorial Desk</h3>
+          <p>Email: editor@newssphere.in<br />News Tips: tips@newssphere.in<br />Phone: +91 20 2765 4321</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Pune Office</h3>
+          <p>3rd Floor, CyberTech Plaza, Near Akurdi Station, Pimpri-Chinchwad, Pune — 411035</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Mumbai Office</h3>
+          <p>Suite 502, Media Tower, Bandra Kurla Complex (BKC), Mumbai — 400051</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Working Hours</h3>
+          <p>Monday – Saturday: 9:00 AM to 8:00 PM<br />Breaking News Desk: 24/7</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 NewsSphere WDL Project • <a href="index.html">Return to Home Page</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

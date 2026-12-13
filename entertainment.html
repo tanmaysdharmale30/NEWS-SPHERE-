@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entertainment News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Entertainment Desk: Cinema • OTT • Music • Film Festivals</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html" class="active">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main Entertainment News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Entertainment & Cinema</h1>
+      <p>Latest Bollywood & regional film updates, OTT premieres, music releases, and international film festivals.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Entertainment Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1000&q=80" alt="Cinema and OTT Digital Premiere" />
+        <div class="lead-content">
+          <span class="badge">OTT & Cinema</span>
+          <h1><a href="mumbai.html">Extended Edition of 'Ramayana: Part One' Set for Digital Premiere on December 17</a></h1>
+          <p>Producers announced an exclusive extended cut featuring unseen sequences and a global multilingual soundtrack ahead of the year-end streaming slate.</p>
+          <div class="meta">
+            <span>By NewsSphere Entertainment Desk • Mumbai</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Entertainment Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400&q=80" alt="Film Festival Screening" />
+          <div>
+            <span class="badge blue">Film Festival</span>
+            <h3><a href="india.html">31st International Film Festival of Kerala (IFFK) Kicks Off World Cinema Lineup</a></h3>
+            <div class="meta"><span>Thiruvananthapuram • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80" alt="OTT Awards Mumbai" />
+          <div>
+            <span class="badge green">Awards & OTT</span>
+            <h3><a href="mumbai.html">Filmfare OTT Awards 2026 Nominations Unveiled Ahead of December 17 Ceremony in Juhu</a></h3>
+            <div class="meta"><span>Mumbai • 2 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80" alt="Music and Live Concerts" />
+          <div>
+            <span class="badge">Music & Stage</span>
+            <h3><a href="pune.html">Pune & Mumbai Winter Music Festivals Announce Indie & Classical Fusion Lineups</a></h3>
+            <div class="meta"><span>Pune / Mumbai • 2 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sub-Section Entertainment Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Bollywood & Marathi Cinema</h2>
+          <a href="mumbai.html" class="view-all">Mumbai →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="mumbai.html">Year-End Box Office Gears Up for Major Holiday Releases Across Multiplexes</a></h4>
+          <div class="meta"><span>Mumbai</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="maharashtra.html">Marathi Theatre & Historical Drama Productions See Strong Winter Ticket Bookings</a></h4>
+          <div class="meta"><span>Pune / Thane</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>OTT & Streaming</h2>
+          <a href="technology.html" class="view-all">Digital →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="india.html">Crime Thrillers & Returning Web Series Dominate December Streaming Watchlists</a></h4>
+          <div class="meta"><span>Streaming Desk</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="technology.html">Indian VFX Studios Expand Virtual Production Stages in Goregaon & Hyderabad</a></h4>
+          <div class="meta"><span>Media Tech</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Global Cinema</h2>
+          <a href="world.html" class="view-all">World Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="world.html">International Sci-Fi & Fantasy Franchises Set Mid-December India Release Dates</a></h4>
+          <div class="meta"><span>Global Box Office</span><span>2 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="world.html">Cannes & Asian Festival Winners Highlight Cross-Border Co-Productions</a></h4>
+          <div class="meta"><span>International</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

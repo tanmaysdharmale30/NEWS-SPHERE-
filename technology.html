@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology News — NewsSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div>Sunday, December 13, 2026</div>
+    <div class="top-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <a href="index.html" class="logo">News<span>Sphere</span></a>
+    <div class="header-tagline">Technology Desk: AI • Semiconductors • Cybersecurity • Web & Space Tech</div>
+  </header>
+
+  <!-- Level 1: Region Pages Navigation (Global to Local) -->
+  <div class="location-bar">
+    <span class="region-label">Regions:</span>
+    <a href="index.html" class="pill-link">Home</a>
+    <a href="world.html" class="pill-link">World</a>
+    <a href="india.html" class="pill-link">India</a>
+    <a href="maharashtra.html" class="pill-link">Maharashtra</a>
+    <a href="pune.html" class="pill-link">Pune</a>
+    <a href="mumbai.html" class="pill-link">Mumbai</a>
+  </div>
+
+  <!-- Level 2: Category Pages Navigation -->
+  <nav class="category-nav">
+    <a href="index.html">Top Stories</a>
+    <a href="politics.html">Politics</a>
+    <a href="sports.html">Sports</a>
+    <a href="health.html">Health</a>
+    <a href="technology.html" class="active">Technology</a>
+    <a href="business.html">Business</a>
+    <a href="entertainment.html">Entertainment</a>
+    <a href="education.html">Education</a>
+  </nav>
+
+  <!-- Main Technology News Content -->
+  <main class="container">
+    <div class="page-title">
+      <h1>Technology & Innovation</h1>
+      <p>Latest breakthroughs in artificial intelligence, semiconductor design, cybersecurity, and space engineering.</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <!-- Lead Technology Story -->
+      <article class="lead-card">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" alt="AI and Semiconductor Chip Architecture" />
+        <div class="lead-content">
+          <span class="badge blue">AI & Semiconductors</span>
+          <h1><a href="article3.html">India Semiconductor Mission & Pune R&D Cluster Unveil Next-Gen Edge AI Chips</a></h1>
+          <p>Indigenous chip design teams demonstrated low-power neural processing units tailored for smart manufacturing, autonomous sensors, and edge computing devices.</p>
+          <div class="meta">
+            <span>By NewsSphere Tech Bureau • Pune / Bengaluru</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Trending Technology Side Stories -->
+      <div class="side-list">
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=400&q=80" alt="ISRO and Space Tech" />
+          <div>
+            <span class="badge">Space Tech</span>
+            <h3><a href="india.html">ISRO & Private Space Startups Complete Reusable Launch Vehicle Telemetry Test</a></h3>
+            <div class="meta"><span>Sriharikota • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80" alt="Cybersecurity Shield" />
+          <div>
+            <span class="badge green">Cybersecurity</span>
+            <h3><a href="business.html">CERT-In Issues Quantum-Safe Encryption Guidelines for Banking & Cloud Portals</a></h3>
+            <div class="meta"><span>New Delhi • 3 min read</span></div>
+          </div>
+        </article>
+
+        <article class="side-card">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80" alt="Open Source Web Standards" />
+          <div>
+            <span class="badge blue">Web & Software</span>
+            <h3><a href="education.html">W3C Introduces Faster Native WebAssembly & Local-First Browser Storage APIs</a></h3>
+            <div class="meta"><span>Developer Desk • 2 min read</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sub-Section Technology Coverage -->
+    <section class="category-columns">
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Pune & Maharashtra Tech</h2>
+          <a href="pune.html" class="view-all">Pune City →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="pune.html">Hinjawadi & Kharadi Robotics Labs Launch Open Hardware Prototyping Grants</a></h4>
+          <div class="meta"><span>Pune / PCMC</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="mumbai.html">Mumbai Data Center Corridor Expands Green Liquid-Cooled Cloud Infrastructure</a></h4>
+          <div class="meta"><span>Navi Mumbai / Thane</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Artificial Intelligence</h2>
+          <a href="world.html" class="view-all">World Desk →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="india.html">Bhashini Multilingual Voice AI Adds Real-Time Marathi & Regional Dialect Translation</a></h4>
+          <div class="meta"><span>India Digital</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="world.html">Global Open-Weight AI Models Cut On-Device Smartphone Inference Memory by 40%</a></h4>
+          <div class="meta"><span>Global Tech</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+      <div class="cat-box">
+        <div class="section-header">
+          <h2>Consumer & Clean Tech</h2>
+          <a href="business.html" class="view-all">Business →</a>
+        </div>
+        <div class="news-item">
+          <h4><a href="business.html">Solid-State EV Battery Pilot Lines Begin Testing for Two-Wheelers in Chakan</a></h4>
+          <div class="meta"><span>Pune</span><span>3 min read</span></div>
+        </div>
+        <div class="news-item">
+          <h4><a href="health.html">Wearable Biosensors Gain Clinical Approval for Continuous Blood-Oxygen Tracking</a></h4>
+          <div class="meta"><span>MedTech</span><span>2 min read</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>NewsSphere</h4>
+        <p style="font-size: 0.88rem; line-height: 1.5;">
+          Your trusted portal for global developments, national stories from India, and local updates from Maharashtra, Pune & Mumbai.
+        </p>
+      </div>
+      <div>
+        <h4>Regions</h4>
+        <ul>
+          <li><a href="world.html">World News</a></li>
+          <li><a href="india.html">India News</a></li>
+          <li><a href="maharashtra.html">Maharashtra</a></li>
+          <li><a href="pune.html">Pune City</a></li>
+          <li><a href="mumbai.html">Mumbai City</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="politics.html">Politics</a></li>
+          <li><a href="sports.html">Sports</a></li>
+          <li><a href="health.html">Health</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="business.html">Business</a></li>
+          <li><a href="entertainment.html">Entertainment</a></li>
+          <li><a href="education.html">Education</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 NewsSphere WDL Project. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
