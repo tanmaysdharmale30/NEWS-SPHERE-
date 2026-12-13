@@ -1,385 +1,227 @@
-/* =========================================================
-   NewsSphere — Error-Proof Master JavaScript
-   Fixes: Safe Dark/Light Toggle (No Storage Crash),
-          Exact On-Site Article Reader, Multi-Fallback API
-   ========================================================= */
+(() => {
+  'use strict';
 
-const GNEWS_API_KEY = "42a8fda7647467449d2ed6004ced5db0";
-
-// 1. Safe Dark / Light Theme Toggle (Works even if localStorage is blocked)
-function toggleTheme() {
-  document.body.classList.toggle("dark-mode");
-  const isDark = document.body.classList.contains("dark-mode");
-  updateThemeButtonLabel(isDark);
-  try {
-    localStorage.setItem("newssphere-theme", isDark ? "dark" : "light");
-  } catch (e) {
-    // Ignore storage block in restricted WebViews
-  }
-}
-
-function updateThemeButtonLabel(isDark) {
-  const themeButtons = document.querySelectorAll(".theme-btn");
-  themeButtons.forEach((btn) => {
-    btn.textContent = isDark ? "☀️ Light Mode" : "🌓 Dark Mode";
-  });
-}
-
-// 2. Encode & Decode Article Directly in URL (Guarantees Exact Match)
-function buildOnSiteArticleUrl(newsItem, categoryLabel) {
-  const payload = {
-    t: newsItem.title || "",
-    d: newsItem.description || "",
-    c: (newsItem.content || "").replace(/\[\+\d+\s*chars\]/gi, "").trim(),
-    i: newsItem.image || "",
-    s: newsItem.source?.name || "NewsSphere Wire",
-    p: newsItem.publishedAt || "",
-    cat: categoryLabel || "Top Stories",
+  // 1. Safe Storage (No SecurityError in mobile editors)
+  const mem = {};
+  const getStore = (k) => {
+    try { return window.localStorage.getItem(k); } catch (_) { return mem[k] || null; }
   };
-  const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
-  return `article1.html?story=${encoded}`;
-}
-
-function renderInSiteLiveArticle() {
-  const params = new URLSearchParams(window.location.search);
-  const encodedStory = params.get("story");
-  if (!encodedStory) return false;
-
-  let news = null;
-  try {
-    news = JSON.parse(decodeURIComponent(atob(encodedStory)));
-  } catch (e) {
-    return false;
-  }
-  if (!news || !news.t) return false;
-
-  const wrapper = document.querySelector(".article-wrapper");
-  if (!wrapper) return false;
-
-  document.title = `${news.t} — NewsSphere`;
-
-  const breadcrumbSpan = wrapper.querySelector(".breadcrumb span");
-  if (breadcrumbSpan) breadcrumbSpan.textContent = news.cat;
-
-  const badge = wrapper.querySelector(".badge");
-  if (badge) badge.textContent = `${news.cat} • Live`;
-
-  const h1 = wrapper.querySelector("h1");
-  if (h1) h1.textContent = news.t;
-
-  const metaSpans = wrapper.querySelectorAll(".article-meta span");
-  const pubDate = news.p
-    ? new Date(news.p).toLocaleString("en-IN", {
-        dateStyle: "medium",
-        timeStyle: "short",
-      })
-    : "Today";
-
-  if (metaSpans[0]) metaSpans[0].textContent = `Source: ${news.s}`;
-  if (metaSpans[1]) metaSpans[1].textContent = `Published: ${pubDate}`;
-
-  const heroImg = wrapper.querySelector(".article-hero-img");
-  if (heroImg) {
-    if (news.i) {
-      heroImg.src = news.i;
-      heroImg.alt = news.t;
-    } else {
-      heroImg.style.display = "none";
-    }
-  }
-
-  const bodyDiv = wrapper.querySelector(".article-body");
-  if (bodyDiv) {
-    bodyDiv.innerHTML = `
-      <p><strong>NEWSSPHERE DESK:</strong> ${news.d || news.t}</p>
-      ${news.c ? `<p>${news.c}</p>` : ""}
-      <h3>Report Summary</h3>
-      <ul>
-        <li><strong>Section:</strong> ${news.cat}</li>
-        <li><strong>Reporting Agency:</strong> ${news.s}</li>
-        <li><strong>Published:</strong> ${pubDate}</li>
-      </ul>
-      <p>Continue reading more verified stories across regions and categories on <strong>NewsSphere</strong>.</p>
-    `;
-  }
-
-  const footerNav = wrapper.querySelector(".article-footer-nav");
-  if (footerNav) {
-    footerNav.innerHTML = `
-      <a href="javascript:history.back()" class="pill-link">&larr; Back to Previous Page</a>
-      <a href="index.html" class="pill-link">Home Page &rarr;</a>
-    `;
-  }
-
-  return true;
-}
-
-// 3. Page-to-News Query Mapper
-function getPageNewsConfig() {
-  const path = window.location.pathname.toLowerCase();
-  const fileName = path.substring(path.lastIndexOf("/") + 1) || "index.html";
-
-  const skipPages = [
-    "about.html",
-    "contact.html",
-    "privacy.html",
-    "terms.html",
-    "article1.html",
-    "article2.html",
-    "article3.html",
-    "article4.html",
-    "article5.html",
-  ];
-  if (skipPages.includes(fileName)) return null;
-
-  const pageConfigs = {
-    "pune.html": {
-      label: "Pune",
-      url: `https://gnews.io/api/v4/search?q=Pune&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "mumbai.html": {
-      label: "Mumbai",
-      url: `https://gnews.io/api/v4/search?q=Mumbai&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "maharashtra.html": {
-      label: "Maharashtra",
-      url: `https://gnews.io/api/v4/search?q=Maharashtra&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "world.html": {
-      label: "World",
-      url: `https://gnews.io/api/v4/top-headlines?category=world&lang=en&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "india.html": {
-      label: "India",
-      url: `https://gnews.io/api/v4/top-headlines?category=nation&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "politics.html": {
-      label: "Politics",
-      url: `https://gnews.io/api/v4/top-headlines?category=nation&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "sports.html": {
-      label: "Sports",
-      url: `https://gnews.io/api/v4/top-headlines?category=sports&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "health.html": {
-      label: "Health",
-      url: `https://gnews.io/api/v4/top-headlines?category=health&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "technology.html": {
-      label: "Technology",
-      url: `https://gnews.io/api/v4/top-headlines?category=technology&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "business.html": {
-      label: "Business",
-      url: `https://gnews.io/api/v4/top-headlines?category=business&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "entertainment.html": {
-      label: "Entertainment",
-      url: `https://gnews.io/api/v4/top-headlines?category=entertainment&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
-    "education.html": {
-      label: "Education",
-      url: `https://gnews.io/api/v4/search?q=Education+India&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
-    },
+  const setStore = (k, v) => {
+    mem[k] = v;
+    try { window.localStorage.setItem(k, v); } catch (_) {}
   };
 
-  return (
-    pageConfigs[fileName] || {
-      label: "Top Stories",
-      url: `https://gnews.io/api/v4/top-headlines?category=general&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
+  // 2. Fallback Articles by Category
+  const FALLBACK_DB = {
+    maharashtra: {
+      category: 'Maharashtra',
+      title: 'Maharashtra Accelerates Pune-Mumbai Transit Corridor: Trial Runs Set for Next Week',
+      image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80',
+      summary: 'State infrastructure authorities confirmed that high-speed commuter rail connectivity between Pune and Mumbai will undergo final safety inspections before public rollout.'
+    },
+    politics: {
+      category: 'Politics',
+      title: 'State Assembly Passes Key Urban Development & Smart City Bill',
+      image: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80',
+      summary: 'The legislation streamlines municipal project approvals, digital building permits, and dedicated funding for public transit upgrades.'
+    },
+    health: {
+      category: 'Health',
+      title: 'National Health Mission Expands Digital Tele-Clinics Across 400 Districts',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
+      summary: 'Video consultations and unified digital health records are connecting patients directly with specialist doctors.'
+    },
+    entertainment: {
+      category: 'Entertainment',
+      title: 'Pan-India Cinema & Regional Storytelling Dominate Year-End Box Office Charts',
+      image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80',
+      summary: 'Content-driven regional releases and multilingual thrillers are drawing packed theater audiences alongside strong streaming viewership.'
+    },
+    education: {
+      category: 'Education',
+      title: 'Engineering & IT Curricula Expand Hands-On Labs in Web Development and AI',
+      image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+      summary: 'Technical universities are prioritizing live project deployments, GitHub portfolios, and practical lab assessments from the first year.'
+    },
+    sports: {
+      category: 'Sports',
+      title: 'India Clinches Thrilling Series Victory at Wankhede Stadium',
+      image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=80',
+      summary: 'Disciplined death bowling and a composed middle-order partnership sealed a memorable win in front of a packed Mumbai crowd.'
+    },
+    technology: {
+      category: 'Technology',
+      title: 'New AI & Semiconductor Park Approved for Hinjawadi Phase 4',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+      summary: 'The upcoming technology cluster in Pune aims to attract chip-design startups, AI research labs, and specialized engineering talent.'
+    },
+    business: {
+      category: 'Business',
+      title: 'Indian Startups & MSMEs Drive Export Growth in Clean Tech and Digital Services',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      summary: 'Strong domestic enterprise adoption and global SaaS demand have boosted quarterly revenue growth across tech hubs.'
+    },
+    world: {
+      category: 'World',
+      title: 'Global Clean Energy Summit Sets New 2030 Solar & Grid Targets',
+      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+      summary: 'Participating nations pledged accelerated investments in utility-scale solar farms, battery storage, and cross-border clean power grids.'
     }
-  );
-}
+  };
 
-// 4. Multi-Fallback Fetcher
-async function fetchJsonSafely(targetUrl) {
-  try {
-    const res = await fetch(targetUrl);
-    if (res.ok) return await res.json();
-  } catch (_) {}
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  try {
-    const res = await fetch(
-      `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-    );
-    if (res.ok) return await res.json();
-  } catch (_) {}
-
-  try {
-    const res = await fetch(
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
-    );
-    if (res.ok) return await res.json();
-  } catch (_) {}
-
-  return null;
-}
-
-// 5. Fetch & Render Live News
-async function fetchAndRenderLiveNews() {
-  if (renderInSiteLiveArticle()) return;
-  if (!GNEWS_API_KEY) return;
-
-  const config = getPageNewsConfig();
-  if (!config) return;
-
-  const data = await fetchJsonSafely(config.url);
-  const articles = data?.articles;
-  if (!articles || articles.length === 0) return;
-
-  let idx = 0;
-
-  const leadCard = document.querySelector(".lead-card");
-  if (leadCard && articles[idx]) {
-    const news = articles[idx++];
-    const storyUrl = buildOnSiteArticleUrl(news, config.label);
-    const titleLink = leadCard.querySelector(".lead-content h1 a");
-    const desc = leadCard.querySelector(".lead-content p");
-    const img = leadCard.querySelector("img");
-    const metaSpan = leadCard.querySelector(".meta span:first-child");
-
-    if (titleLink) {
-      titleLink.textContent = news.title;
-      titleLink.href = storyUrl;
-      titleLink.removeAttribute("target");
+  // 3. Dark / Light Theme
+  const applyTheme = (mode) => {
+    const dark = mode === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (document.body) {
+      document.body.classList.toggle('dark-mode', dark);
+      document.body.classList.toggle('dark', dark);
     }
-    if (desc && news.description) desc.textContent = news.description;
-    if (img && news.image) {
-      img.src = news.image;
-      img.alt = news.title;
-    }
-    if (metaSpan && news.source?.name) {
-      metaSpan.textContent = `Source: ${news.source.name} • Live`;
-    }
-  }
+  };
 
-  const sideCards = document.querySelectorAll(".side-card");
-  sideCards.forEach((card) => {
-    if (!articles[idx]) return;
-    const news = articles[idx++];
-    const storyUrl = buildOnSiteArticleUrl(news, config.label);
-    const titleLink = card.querySelector("h3 a");
-    const img = card.querySelector("img");
-    const metaSpan = card.querySelector(".meta span");
+  window.toggleTheme = () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    setStore('newssphere_theme', next);
+    applyTheme(next);
+  };
 
-    if (titleLink) {
-      titleLink.textContent = news.title;
-      titleLink.href = storyUrl;
-      titleLink.removeAttribute("target");
-    }
-    if (img && news.image) {
-      img.src = news.image;
-      img.alt = news.title;
-    }
-    if (metaSpan && news.source?.name) {
-      metaSpan.textContent = `${news.source.name} • Live`;
-    }
-  });
+  // 4. Prepare Links Safely (Runs after DOM loads)
+  const setupNavigation = () => {
+    const pageName = (window.location.pathname.split('/').pop() || 'index.html').replace('.html', '').toLowerCase();
+    const defaultCat = pageName === 'index' ? 'Top Stories' : pageName.charAt(0).toUpperCase() + pageName.slice(1);
 
-  const newsItems = document.querySelectorAll(".news-item");
-  newsItems.forEach((item) => {
-    if (!articles[idx]) return;
-    const news = articles[idx++];
-    const storyUrl = buildOnSiteArticleUrl(news, config.label);
-    const titleLink = item.querySelector("h4 a");
-    const sourceSpan = item.querySelector(".meta span:first-child");
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const href = (a.getAttribute('href') || '').trim();
+      const text = a.textContent.trim();
+      const lowerText = text.toLowerCase();
 
-    if (titleLink) {
-      titleLink.textContent = news.title;
-      titleLink.href = storyUrl;
-      titleLink.removeAttribute("target");
-    }
-    if (sourceSpan && news.source?.name) {
-      sourceSpan.textContent = news.source.name;
-    }
-  });
+      if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
 
-  const tickerMarquee = document.querySelector(".breaking-ticker marquee");
-  if (tickerMarquee && articles.length >= 3) {
-    tickerMarquee.textContent = `🔴 LIVE: ${articles[0].title}   |   ${articles[1].title}   |   ${articles[2].title}`;
-  }
-}
-
-// 6. Safe Initialization on Page Load
-document.addEventListener("DOMContentLoaded", () => {
-  try {
-    const savedTheme = localStorage.getItem("newssphere-theme");
-    const prefersDark =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-      document.body.classList.add("dark-mode");
-      updateThemeButtonLabel(true);
-    } else {
-      updateThemeButtonLabel(false);
-    }
-  } catch (e) {
-    updateThemeButtonLabel(false);
-  }
-
-  const topBarDate = document.querySelector(".top-bar > div:first-child");
-  if (topBarDate) {
-    const today = new Date();
-    const options = {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    };
-    topBarDate.textContent = today.toLocaleDateString("en-IN", options);
-  }
-
-  const contactForm = document.querySelector("form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const nameInput = contactForm.querySelector('input[type="text"]');
-      const userName =
-        nameInput && nameInput.value.trim() !== ""
-          ? nameInput.value.trim()
-          : "Reader";
-
-      let statusBox = document.getElementById("form-status-msg");
-      if (!statusBox) {
-        statusBox = document.createElement("div");
-        statusBox.id = "form-status-msg";
-        statusBox.style.marginTop = "1rem";
-        statusBox.style.padding = "0.85rem 1rem";
-        statusBox.style.borderRadius = "6px";
-        statusBox.style.backgroundColor = "#16a34a";
-        statusBox.style.color = "#ffffff";
-        statusBox.style.fontWeight = "600";
-        contactForm.appendChild(statusBox);
+      // Fix uppercase .html links for GitHub Pages
+      if (/\.html([?#].*)?$/i.test(href)) {
+        const [p, q] = href.split(/([?#].*)/);
+        a.setAttribute('href', p.toLowerCase() + (q || ''));
       }
 
-      statusBox.textContent = `Thank you, ${userName}! Your message has been received by the NewsSphere Editorial Desk.`;
-      contactForm.reset();
+      // Fix Footer Privacy / Terms links so they never 404
+      if (href.includes('privacy') || lowerText === 'privacy policy') {
+        a.setAttribute('href', 'about.html');
+        return;
+      }
+      if (href.includes('terms') || lowerText === 'terms of use') {
+        a.setAttribute('href', 'about.html');
+        return;
+      }
+
+      // Skip navbar, footer, and "View All" links
+      if (a.closest('nav, header, footer') || lowerText.startsWith('view all')) return;
+
+      // Attach exact card data to article links
+      const card = a.closest('article, .news-card, .article-card, .card, .story-card, .featured-card');
+      const isArticleHref = /article\.html/i.test(href);
+      if (card || isArticleHref) {
+        const h = card ? card.querySelector('h1, h2, h3, h4') : null;
+        const img = card ? card.querySelector('img') : null;
+        const p = card ? card.querySelector('p') : null;
+        const badge = card ? card.querySelector('.badge, .category, .tag') : null;
+
+        const title = (h ? h.textContent : text).trim();
+        if (!title || /^(home|politics|sports|health|technology|business|entertainment|education|world|india|maharashtra|pune|mumbai)$/i.test(title)) return;
+
+        let cat = badge ? badge.textContent.split('•')[0].trim() : '';
+        if (!cat) {
+          const sec = a.closest('section');
+          const secH = sec ? sec.querySelector('h2') : null;
+          cat = secH ? secH.textContent.replace(/view all.*/i, '').trim() : defaultCat;
+        }
+
+        const url = new URL('article.html', window.location.href);
+        url.searchParams.set('cat', cat);
+        url.searchParams.set('title', title.slice(0, 140));
+        if (img && img.src && img.src.startsWith('http')) url.searchParams.set('img', img.src);
+        if (p && p.textContent.trim()) url.searchParams.set('sum', p.textContent.trim().slice(0, 220));
+
+        a.setAttribute('href', `article.html${url.search}`);
+      }
     });
+  };
+
+  // 5. Render Article Page
+  const renderArticle = () => {
+    const isArticle = window.location.pathname.toLowerCase().endsWith('article.html') ||
+      Boolean(document.querySelector('#article-title, #article-content, .article-content'));
+    if (!isArticle) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const cat = (params.get('cat') || 'Maharashtra').trim();
+    const key = cat.toLowerCase().replace(/[^a-z]/g, '');
+    const fb = FALLBACK_DB[key] || FALLBACK_DB.maharashtra;
+
+    const title = (params.get('title') || fb.title).trim();
+    const img = (params.get('img') || fb.image).trim();
+    const sum = (params.get('sum') || fb.summary).trim();
+
+    document.title = `${title} | NewsSphere`;
+
+    const paras = [
+      sum,
+      `Officials and subject-matter experts tracking ${cat} developments noted that this initiative marks a significant step toward improving public service delivery and regional coordination.`,
+      `NewsSphere correspondents will continue monitoring ground updates and share verified follow-ups as further announcements are released.`
+    ];
+
+    const titleEl = document.querySelector('#article-title, .article-title, main h1, article h1');
+    const contentEl = document.querySelector('#article-content, .article-content, #article-body, .article-body');
+
+    if (titleEl && contentEl) {
+      titleEl.textContent = title;
+      const catEl = document.querySelector('#article-category, .article-category, .category-badge, .badge');
+      if (catEl) catEl.textContent = cat;
+
+      const imgEl = document.querySelector('#article-image, #article-img, .article-image img, article img');
+      if (imgEl) {
+        imgEl.src = img;
+        imgEl.onerror = function () { this.onerror = null; this.src = fb.image; };
+      }
+
+      contentEl.innerHTML = paras.map((t) => `<p style="margin-bottom:1rem;line-height:1.75;">${esc(t)}</p>`).join('');
+    } else {
+      const host = document.querySelector('main, .container') || document.body;
+      host.innerHTML = `
+        <article style="max-width:800px;margin:2rem auto;padding:1.25rem;">
+          <a href="index.html" style="display:inline-block;margin-bottom:1rem;font-weight:600;text-decoration:none;">← Back to Home</a>
+          <div style="font-size:0.85rem;font-weight:700;text-transform:uppercase;color:#2563eb;margin-bottom:0.4rem;">${esc(cat)}</div>
+          <h1 style="font-size:1.8rem;line-height:1.3;margin:0 0 0.75rem;">${esc(title)}</h1>
+          <div style="font-size:0.9rem;opacity:0.75;margin-bottom:1.25rem;">By NewsSphere Bureau • December 13, 2026</div>
+          <img src="${esc(img)}" alt="${esc(title)}" style="width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin-bottom:1.5rem;">
+          <div>${paras.map((t) => `<p style="margin-bottom:1rem;line-height:1.75;">${esc(t)}</p>`).join('')}</div>
+        </article>`;
+    }
+  };
+
+  // 6. Initialize Everything
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button, a, span, div');
+    if (!btn) return;
+    const txt = (btn.textContent || '').trim().toLowerCase();
+    const cls = `${btn.id || ''} ${typeof btn.className === 'string' ? btn.className : ''}`.toLowerCase();
+    if (cls.includes('theme') || cls.includes('dark') || txt.includes('dark / light') || txt.includes('🌓')) {
+      e.preventDefault();
+      window.toggleTheme();
+    }
+  });
+
+  const boot = () => {
+    applyTheme(getStore('newssphere_theme') || 'light');
+    setupNavigation();
+    renderArticle();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
-
-  const articleWrapper = document.querySelector(".article-wrapper");
-  if (articleWrapper) {
-    const progressBar = document.createElement("div");
-    progressBar.style.position = "fixed";
-    progressBar.style.top = "0";
-    progressBar.style.left = "0";
-    progressBar.style.height = "4px";
-    progressBar.style.width = "0%";
-    progressBar.style.backgroundColor = "#dc2626";
-    progressBar.style.zIndex = "9999";
-    progressBar.style.transition = "width 0.1s ease-out";
-    document.body.appendChild(progressBar);
-
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progressBar.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
-    });
-  }
-
-  fetchAndRenderLiveNews();
-});
+})();
