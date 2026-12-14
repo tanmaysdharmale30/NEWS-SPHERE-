@@ -11,7 +11,8 @@
 
   <!-- Top Utility Bar -->
   <div class="top-bar">
-    <div>Sunday, December 13, 2026</div>
+  <div id="live-clock"></div><script>function updateClock(){const now=new Date();document.getElementById('live-clock').textContent=now.toLocaleDateString('en-US',{timeZone:'Asia/Kolkata',weekday:'long',month:'long',day:'numeric',year:'numeric'})+' | '+now.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';}updateClock();setInterval(updateClock,1000);</script>
+
     <div class="top-links">
       <a href="about.html">About Us</a>
       <a href="contact.html">Contact Us</a>
