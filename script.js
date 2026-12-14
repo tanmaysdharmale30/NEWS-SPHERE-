@@ -465,3 +465,16 @@ document.addEventListener("DOMContentLoaded", () => {
       applyFallback();
     }
   });
+// Sabhi pages se 'min read' hatane ke liye
+function removeMinRead() {
+  document.querySelectorAll(".meta span, span").forEach(el => {
+    if (el.children.length === 0 && el.textContent.toLowerCase().includes("min read")) {
+      el.remove();
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", removeMinRead);
+// Agar API se news baad mein load hoti hai toh uske liye bhi observer
+new MutationObserver(removeMinRead).observe(document.body, { childList: true, subtree: true });
+
