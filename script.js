@@ -1,5 +1,5 @@
 /* =========================================================
-   NewsSphere — Error-Proof Master JavaScript (Fixed Routing)
+   NewsSphere — Master JavaScript (Multi-Feed + Full Coverage)
    ========================================================= */
 
 const GNEWS_API_KEY = "42a8fda7647467449d2ed6004ced5db0";
@@ -131,7 +131,7 @@ function renderInSiteLiveArticle() {
   return true;
 }
 
-// 4. Bind Static/Fallback Cards so article2.html - article5.html NEVER open wrong news
+// 4. Bind Static/Fallback Cards so clicks open inside article1.html
 function bindStaticCardsToReader(defaultCategory) {
   const cards = document.querySelectorAll(".lead-card, .side-card, .news-item, article, .card");
   cards.forEach((card) => {
@@ -139,7 +139,7 @@ function bindStaticCardsToReader(defaultCategory) {
     if (!link) return;
 
     const href = link.getAttribute("href") || "";
-    if (href.startsWith("article1.html?story=")) return; // Already bound to live API item
+    if (href.startsWith("article1.html?story=")) return;
 
     const title = link.textContent.trim();
     if (!title) return;
@@ -167,7 +167,7 @@ function bindStaticCardsToReader(defaultCategory) {
         "Detailed coverage from the NewsSphere editorial desk. Officials and domain experts highlighted key updates and regional impact surrounding this development.",
       image: imgEl ? imgEl.src : "",
       source: metaEl ? metaEl.textContent.replace(/^Source:\s*/i, "").trim() : "NewsSphere Bureau",
-      publishedAt: "December 13, 2026",
+      publishedAt: "December 15, 2026",
     };
 
     link.href = buildOnSiteArticleUrl(staticStory, cat);
@@ -246,6 +246,7 @@ function getPageNewsConfig() {
 
   return (
     pageConfigs[fileName] || {
+      isHome: true,
       label: "Top Stories",
       url: `https://gnews.io/api/v4/top-headlines?category=general&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`,
     }
@@ -272,18 +273,179 @@ async function fetchJsonSafely(targetUrl) {
   return null;
 }
 
-// 7. Fetch & Render Live News
+// Helper: Fill a specific category box with live articles
+function fillCategoryBox(boxId, articles, label) {
+  const box = document.getElementById(boxId);
+  if (!box || !articles || articles.length === 0) return;
+
+  const items = box.querySelectorAll(".news-item");
+  items.forEach((item, i) => {
+    if (!articles[i]) return;
+    const news = articles[i];
+    const storyUrl = buildOnSiteArticleUrl(news, label);
+    const titleLink = item.querySelector("h4 a");
+    const sourceSpan = item.querySelector(".meta span:first-child");
+
+    if (titleLink) {
+      titleLink.textContent = news.title;
+      titleLink.href = storyUrl;
+      titleLink.removeAttribute("target");
+    }
+    if (sourceSpan && news.source?.name) {
+      sourceSpan.textContent = news.source.name;
+    }
+  });
+}
+
+// Helper: Render extra articles into a full-width "All Latest Headlines" grid
+function renderExtendedNewsFeed(articles, defaultLabel) {
+  if (!articles || articles.length === 0) return;
+  const mainContainer = document.querySelector("main.container");
+  if (!mainContainer) return;
+
+  let feedSection = document.getElementById("extended-live-feed");
+  if (!feedSection) {
+    feedSection = document.createElement("section");
+    feedSection.id = "extended-live-feed";
+    feedSection.style.marginTop = "2rem";
+    feedSection.innerHTML = `
+      <div class="section-header" style="margin-bottom: 1rem;">
+        <h2>More Top & Regional Headlines</h2>
+        <span style="font-size: 0.85rem; opacity: 0.8;">Live Multi-Desk Wire</span>
+      </div>
+      <div id="extended-news-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;"></div>
+    `;
+    mainContainer.appendChild(feedSection);
+  }
+
+  const grid = document.getElementById("extended-news-grid");
+  if (!grid) return;
+
+  const seenTitles = new Set(
+    Array.from(document.querySelectorAll("h1 a, h3 a, h4 a")).map((a) => a.textContent.trim())
+  );
+
+  articles.forEach((news) => {
+    if (!news.title || seenTitles.has(news.title.trim())) return;
+    seenTitles.add(news.title.trim());
+
+    const label = news._catLabel || defaultLabel;
+    const storyUrl = buildOnSiteArticleUrl(news, label);
+    const card = document.createElement("article");
+    card.className = "cat-box";
+    card.style.display = "flex";
+    card.style.flexDirection = "column";
+    card.style.justifyContent = "space-between";
+    card.style.marginBottom = "0";
+
+    card.innerHTML = `
+      <div>
+        ${
+          news.image
+            ? `<img src="${news.image}" alt="${news.title.replace(/"/g, "&quot;")}" style="width:100%; height:150px; object-fit:cover; border-radius:6px; margin-bottom:0.65rem;" />`
+            : ""
+        }
+        <span class="badge" style="margin-bottom:0.4rem; display:inline-block;">${label}</span>
+        <h4 style="margin:0.3rem 0 0.5rem; font-size:1rem; line-height:1.35;">
+          <a href="${storyUrl}">${news.title}</a>
+        </h4>
+        <p style="font-size:0.85rem; opacity:0.85; line-height:1.4; margin-bottom:0.6rem;">
+          ${(news.description || "").slice(0, 110)}${(news.description || "").length > 110 ? "..." : ""}
+        </p>
+      </div>
+      <div class="meta">
+        <span>${news.source?.name || "NewsSphere Wire"}</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// 7. Fetch & Render Live News (Multi-Source)
 async function fetchAndRenderLiveNews() {
   if (renderInSiteLiveArticle()) return;
 
   const config = getPageNewsConfig();
   const pageLabel = config ? config.label : "Top Stories";
 
-  // Immediately bind static cards first so clicks ALWAYS work even before/without API
   bindStaticCardsToReader(pageLabel);
 
   if (!GNEWS_API_KEY || !config) return;
 
+  // Home page fetches multiple feeds in parallel so 25-30+ stories appear
+  if (config.isHome) {
+    const [generalData, mhData, techData, sportsData, bizData] = await Promise.all([
+      fetchJsonSafely(config.url),
+      fetchJsonSafely(`https://gnews.io/api/v4/search?q=Maharashtra+OR+Pune+OR+Mumbai&lang=en&country=in&max=10&apikey=${GNEWS_API_KEY}`),
+      fetchJsonSafely(`https://gnews.io/api/v4/top-headlines?category=technology&lang=en&country=in&max=6&apikey=${GNEWS_API_KEY}`),
+      fetchJsonSafely(`https://gnews.io/api/v4/top-headlines?category=sports&lang=en&country=in&max=6&apikey=${GNEWS_API_KEY}`),
+      fetchJsonSafely(`https://gnews.io/api/v4/top-headlines?category=business&lang=en&country=in&max=6&apikey=${GNEWS_API_KEY}`),
+    ]);
+
+    const mainArticles = generalData?.articles || [];
+    const mhArticles = (mhData?.articles || []).map((a) => ({ ...a, _catLabel: "Maharashtra" }));
+    const techArticles = (techData?.articles || []).map((a) => ({ ...a, _catLabel: "Technology" }));
+    const sportsArticles = (sportsData?.articles || []).map((a) => ({ ...a, _catLabel: "Sports" }));
+    const bizArticles = (bizData?.articles || []).map((a) => ({ ...a, _catLabel: "Business" }));
+
+    let idx = 0;
+    const leadCard = document.querySelector(".lead-card");
+    if (leadCard && mainArticles[idx]) {
+      const news = mainArticles[idx++];
+      const storyUrl = buildOnSiteArticleUrl(news, "Top Stories");
+      const titleLink = leadCard.querySelector(".lead-content h1 a");
+      const desc = leadCard.querySelector(".lead-content p");
+      const img = leadCard.querySelector("img");
+      const metaSpan = leadCard.querySelector(".meta span:first-child");
+
+      if (titleLink) {
+        titleLink.textContent = news.title;
+        titleLink.href = storyUrl;
+      }
+      if (desc && news.description) desc.textContent = news.description;
+      if (img && news.image) img.src = news.image;
+      if (metaSpan && news.source?.name) metaSpan.textContent = `Source: ${news.source.name} • Live`;
+    }
+
+    const sideCards = document.querySelectorAll(".side-card");
+    sideCards.forEach((card) => {
+      if (!mainArticles[idx]) return;
+      const news = mainArticles[idx++];
+      const storyUrl = buildOnSiteArticleUrl(news, "Top Stories");
+      const titleLink = card.querySelector("h3 a");
+      const img = card.querySelector("img");
+      if (titleLink) {
+        titleLink.textContent = news.title;
+        titleLink.href = storyUrl;
+      }
+      if (img && news.image) img.src = news.image;
+    });
+
+    // Populate category columns on Home Page
+    fillCategoryBox("col-maharashtra", mhArticles, "Maharashtra");
+    fillCategoryBox("col-sports", sportsArticles, "Sports");
+    fillCategoryBox("col-tech", techArticles, "Technology");
+    fillCategoryBox("col-business", bizArticles, "Business");
+
+    // Ticker update
+    const tickerMarquee = document.querySelector(".breaking-ticker marquee");
+    if (tickerMarquee && mainArticles.length >= 3) {
+      tickerMarquee.textContent = `🔴 LIVE: ${mainArticles[0].title}   |   ${mainArticles[1].title}   |   ${mainArticles[2].title}`;
+    }
+
+    // Put all remaining stories into the bottom "More Top & Regional Headlines" grid
+    const combinedExtras = [
+      ...mainArticles.slice(idx),
+      ...mhArticles.slice(3),
+      ...techArticles.slice(3),
+      ...sportsArticles.slice(3),
+      ...bizArticles.slice(3),
+    ];
+    renderExtendedNewsFeed(combinedExtras, "India & World");
+    return;
+  }
+
+  // Category / Region pages logic
   const data = await fetchJsonSafely(config.url);
   const articles = data?.articles;
   if (!articles || articles.length === 0) return;
@@ -302,16 +464,10 @@ async function fetchAndRenderLiveNews() {
     if (titleLink) {
       titleLink.textContent = news.title;
       titleLink.href = storyUrl;
-      titleLink.removeAttribute("target");
     }
     if (desc && news.description) desc.textContent = news.description;
-    if (img && news.image) {
-      img.src = news.image;
-      img.alt = news.title;
-    }
-    if (metaSpan && news.source?.name) {
-      metaSpan.textContent = `Source: ${news.source.name} • Live`;
-    }
+    if (img && news.image) img.src = news.image;
+    if (metaSpan && news.source?.name) metaSpan.textContent = `Source: ${news.source.name} • Live`;
   }
 
   const sideCards = document.querySelectorAll(".side-card");
@@ -321,20 +477,11 @@ async function fetchAndRenderLiveNews() {
     const storyUrl = buildOnSiteArticleUrl(news, config.label);
     const titleLink = card.querySelector("h3 a");
     const img = card.querySelector("img");
-    const metaSpan = card.querySelector(".meta span");
-
     if (titleLink) {
       titleLink.textContent = news.title;
       titleLink.href = storyUrl;
-      titleLink.removeAttribute("target");
     }
-    if (img && news.image) {
-      img.src = news.image;
-      img.alt = news.title;
-    }
-    if (metaSpan && news.source?.name) {
-      metaSpan.textContent = `${news.source.name} • Live`;
-    }
+    if (img && news.image) img.src = news.image;
   });
 
   const newsItems = document.querySelectorAll(".news-item");
@@ -344,20 +491,16 @@ async function fetchAndRenderLiveNews() {
     const storyUrl = buildOnSiteArticleUrl(news, config.label);
     const titleLink = item.querySelector("h4 a");
     const sourceSpan = item.querySelector(".meta span:first-child");
-
     if (titleLink) {
       titleLink.textContent = news.title;
       titleLink.href = storyUrl;
-      titleLink.removeAttribute("target");
     }
-    if (sourceSpan && news.source?.name) {
-      sourceSpan.textContent = news.source.name;
-    }
+    if (sourceSpan && news.source?.name) sourceSpan.textContent = news.source.name;
   });
 
-  const tickerMarquee = document.querySelector(".breaking-ticker marquee");
-  if (tickerMarquee && articles.length >= 3) {
-    tickerMarquee.textContent = `🔴 LIVE: ${articles[0].title}   |   ${articles[1].title}   |   ${articles[2].title}`;
+  // Render any leftover articles from API into extended grid so all 10 show up
+  if (idx < articles.length) {
+    renderExtendedNewsFeed(articles.slice(idx), config.label);
   }
 }
 
@@ -378,13 +521,34 @@ document.addEventListener("DOMContentLoaded", () => {
     updateThemeButtonLabel(false);
   }
 
+  // Live IST Clock across ALL pages (without overwriting seconds)
   const topBarDate = document.querySelector(".top-bar > div:first-child");
   if (topBarDate) {
-    const today = new Date();
-    const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-    topBarDate.textContent = today.toLocaleDateString("en-IN", options);
+    const updateAllClocks = () => {
+      const now = new Date();
+      topBarDate.textContent =
+        now.toLocaleDateString("en-US", {
+          timeZone: "Asia/Kolkata",
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        }) +
+        " | " +
+        now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        }) +
+        " IST";
+    };
+    updateAllClocks();
+    setInterval(updateAllClocks, 1000);
   }
 
+  // Contact Form Handler
   const contactForm = document.querySelector("form");
   if (contactForm) {
     contactForm.addEventListener("submit", (event) => {
@@ -411,6 +575,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Reading Progress Bar on Article Page
   const articleWrapper = document.querySelector(".article-wrapper");
   if (articleWrapper) {
     const progressBar = document.createElement("div");
@@ -435,39 +600,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fetchAndRenderLiveNews();
 });
-  // 9. Auto-Fix Broken Images Across All Pages
-  const CATEGORY_IMAGES = {
-    education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
-    health: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-    politics: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80",
-    entertainment: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
-    sports: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=80",
-    technology: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-    business: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-    world: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
-    default: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80"
-  };
 
-  const pageKey = (window.location.pathname.split("/").pop() || "")
-    .replace(".html", "")
-    .toLowerCase();
-  const fallbackImg = CATEGORY_IMAGES[pageKey] || CATEGORY_IMAGES.default;
+// 9. Auto-Fix Broken Images Across All Pages
+const CATEGORY_IMAGES = {
+  education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+  health: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+  politics: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80",
+  entertainment: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
+  sports: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=80",
+  technology: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+  business: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+  world: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+  default: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80",
+};
 
+const pageKey = (window.location.pathname.split("/").pop() || "")
+  .replace(".html", "")
+  .toLowerCase();
+const fallbackImg = CATEGORY_IMAGES[pageKey] || CATEGORY_IMAGES.default;
+
+function applyImageFallbacks() {
   document.querySelectorAll("img").forEach((img) => {
     const applyFallback = () => {
       if (img.dataset.fixed) return;
       img.dataset.fixed = "true";
       img.src = fallbackImg;
     };
-
     img.addEventListener("error", applyFallback);
     if (!img.getAttribute("src") || (img.complete && img.naturalWidth === 0)) {
       applyFallback();
     }
   });
-// Sabhi pages se 'min read' hatane ke liye
+}
+applyImageFallbacks();
+
+// 10. Remove 'min read' from ALL pages automatically
 function removeMinRead() {
-  document.querySelectorAll(".meta span, span").forEach(el => {
+  document.querySelectorAll(".meta span, span").forEach((el) => {
     if (el.children.length === 0 && el.textContent.toLowerCase().includes("min read")) {
       el.remove();
     }
@@ -475,6 +644,7 @@ function removeMinRead() {
 }
 
 document.addEventListener("DOMContentLoaded", removeMinRead);
-// Agar API se news baad mein load hoti hai toh uske liye bhi observer
-new MutationObserver(removeMinRead).observe(document.body, { childList: true, subtree: true });
-
+new MutationObserver(() => {
+  removeMinRead();
+  applyImageFallbacks();
+}).observe(document.body, { childList: true, subtree: true });
