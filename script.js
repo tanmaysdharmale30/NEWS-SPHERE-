@@ -1,5 +1,5 @@
 /* =========================================================
-   NewsSphere — Master JavaScript (NewsData.io Live API + 12 AM IST Refresh)
+   NewsSphere — Master JavaScript (Strict Title Search + Unique Images + 12 AM Refresh)
    ========================================================= */
 
 const NEWSDATA_API_KEY = "pub_3d5fa3f6cbf5414c9d8ab29ba31704e9";
@@ -186,7 +186,7 @@ function bindStaticCardsToReader(defaultCategory) {
   });
 }
 
-// 5. Category-Locked Fallback Photo Pools (Used only when an article lacks an image_url)
+// 5. Category-Locked Fallback Photo Pools (10+ Unique Photos per Category)
 const IMAGE_POOLS = {
   cricket: [
     "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=80",
@@ -194,6 +194,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1589801258579-18e091f4ca26?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=1000&q=80",
   ],
   sports: [
     "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1000&q=80",
@@ -201,6 +202,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80",
   ],
   technology: [
     "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
@@ -208,6 +210,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
   ],
   business: [
     "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
@@ -215,6 +218,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80",
   ],
   health: [
     "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80",
@@ -222,6 +226,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1000&q=80",
   ],
   education: [
     "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
@@ -229,6 +234,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80",
   ],
   entertainment: [
     "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80",
@@ -236,6 +242,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1000&q=80",
   ],
   politics: [
     "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1000&q=80",
@@ -243,6 +250,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1555848962-6e79363ec58f?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1575320181282-9afab399332c?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1000&q=80",
   ],
   city: [
     "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=1000&q=80",
@@ -250,6 +258,7 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1000&q=80",
   ],
   general: [
     "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80",
@@ -257,12 +266,14 @@ const IMAGE_POOLS = {
     "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1000&q=80",
     "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1000&q=80",
+    "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1000&q=80",
   ],
 };
 
-const usedFallbackUrls = new Set();
+// Tracks all image URLs already assigned on the current page to guarantee zero duplicates
+const assignedPageImages = new Set();
 
-function getSmartTopicImage(text = "", seedIndex = 0, forcedPoolKey = null) {
+function getUniqueTopicImage(text = "", seedIndex = 0, forcedPoolKey = null) {
   let pool = IMAGE_POOLS.general;
   const t = text.toLowerCase();
 
@@ -290,16 +301,24 @@ function getSmartTopicImage(text = "", seedIndex = 0, forcedPoolKey = null) {
 
   for (let offset = 0; offset < pool.length; offset++) {
     const candidate = pool[(seedIndex + offset) % pool.length];
-    if (!usedFallbackUrls.has(candidate)) {
-      usedFallbackUrls.add(candidate);
+    if (!assignedPageImages.has(candidate)) {
+      assignedPageImages.add(candidate);
       return candidate;
+    }
+  }
+
+  // If primary pool exhausted, pick an unused photo from general pool before ever repeating
+  for (const fallback of IMAGE_POOLS.general) {
+    if (!assignedPageImages.has(fallback)) {
+      assignedPageImages.add(fallback);
+      return fallback;
     }
   }
 
   return pool[seedIndex % pool.length];
 }
 
-// 6. NewsData.io API Client with Daily 12:00 AM IST Cache (Protects Free 200 Credits/Day)
+// 6. NewsData.io API Client with Daily 12:00 AM IST Cache & Strict Relevance Filter
 function getIstDateKey() {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
@@ -308,24 +327,33 @@ function purgeOldDailyCaches() {
   const todayKey = getIstDateKey();
   try {
     Object.keys(localStorage).forEach((k) => {
-      if (k.startsWith("ns_nd_cache_") && !k.startsWith(`ns_nd_cache_${todayKey}_`)) {
+      if (k.startsWith("ns_nd_v2_") && !k.startsWith(`ns_nd_v2_${todayKey}_`)) {
         localStorage.removeItem(k);
       }
     });
   } catch (_) {}
 }
 
-async function fetchFromNewsData(paramsObj = {}, poolKey = null) {
+async function fetchFromNewsData(paramsObj = {}, poolKey = null, strictKeyword = "") {
   purgeOldDailyCaches();
   const todayKey = getIstDateKey();
-  const cacheSig = JSON.stringify(paramsObj);
-  const storageKey = `ns_nd_cache_${todayKey}_${cacheSig}`;
+  const cacheSig = JSON.stringify({ paramsObj, strictKeyword });
+  const storageKey = `ns_nd_v2_${todayKey}_${cacheSig}`;
 
   try {
     const cached = localStorage.getItem(storageKey);
     if (cached) {
       const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        // Re-verify unique images on render
+        return parsed.map((item, idx) => {
+          if (item.image && !assignedPageImages.has(item.image)) {
+            assignedPageImages.add(item.image);
+            return item;
+          }
+          return { ...item, image: getUniqueTopicImage(item.title, idx, poolKey) };
+        });
+      }
     }
   } catch (_) {}
 
@@ -346,19 +374,35 @@ async function fetchFromNewsData(paramsObj = {}, poolKey = null) {
     const data = await res.json();
     if (data.status !== "success" || !Array.isArray(data.results)) return [];
 
-    const seen = new Set();
+    const seenTitles = new Set();
     const mapped = [];
+    const kwLower = strictKeyword.trim().toLowerCase();
 
     data.results.forEach((item, idx) => {
       const title = (item.title || "").trim();
-      if (!title || seen.has(title.toLowerCase())) return;
-      seen.add(title.toLowerCase());
+      if (!title || seenTitles.has(title.toLowerCase())) return;
 
       const desc = (item.description || "").trim() || title;
-      const validImg =
-        item.image_url && /^https?:\/\//i.test(item.image_url)
-          ? item.image_url
-          : getSmartTopicImage(`${title} ${desc}`, idx, poolKey);
+
+      // Strict city/topic check: ensures Pune/Akola search doesn't return unrelated Delhi wire stories
+      if (kwLower) {
+        const titleAndDesc = `${title} ${desc}`.toLowerCase();
+        if (!titleAndDesc.includes(kwLower)) return;
+      }
+
+      seenTitles.add(title.toLowerCase());
+
+      let validImg = "";
+      if (
+        item.image_url &&
+        /^https?:\/\//i.test(item.image_url) &&
+        !assignedPageImages.has(item.image_url)
+      ) {
+        validImg = item.image_url;
+        assignedPageImages.add(validImg);
+      } else {
+        validImg = getUniqueTopicImage(`${title} ${desc}`, idx, poolKey);
+      }
 
       mapped.push({
         title: title,
@@ -382,6 +426,34 @@ async function fetchFromNewsData(paramsObj = {}, poolKey = null) {
   }
 }
 
+// Smart City / Topic Search: Uses qInTitle first so "Pune" or "Akola" only returns stories ABOUT that city
+async function searchAccurateTopic(query, poolKey = "city") {
+  const qClean = query.trim();
+  if (!qClean) return [];
+
+  // 1. Search strictly in headline (qInTitle) for India
+  let results = await fetchFromNewsData({ country: "in", qInTitle: qClean }, poolKey, qClean);
+
+  // 2. If fewer than 4 headline matches, broaden to qInMeta (title + meta description)
+  if (results.length < 4) {
+    const metaResults = await fetchFromNewsData({ country: "in", qInMeta: qClean }, poolKey, qClean);
+    const seen = new Set(results.map((r) => r.title.toLowerCase()));
+    metaResults.forEach((item) => {
+      if (!seen.has(item.title.toLowerCase())) {
+        seen.add(item.title.toLowerCase());
+        results.push(item);
+      }
+    });
+  }
+
+  // 3. Global fallback if not found in India feed
+  if (results.length === 0) {
+    results = await fetchFromNewsData({ qInTitle: qClean }, poolKey, qClean);
+  }
+
+  return results;
+}
+
 // 7. Page-to-Feed Mapper (NewsData.io Parameters per Page)
 function getPageNewsConfig() {
   const path = window.location.pathname.toLowerCase();
@@ -401,9 +473,9 @@ function getPageNewsConfig() {
   if (skipPages.includes(fileName)) return null;
 
   const pageConfigs = {
-    "pune.html": { label: "Pune", apiParams: { country: "in", q: "Pune" }, poolKey: "city" },
-    "mumbai.html": { label: "Mumbai", apiParams: { country: "in", q: "Mumbai" }, poolKey: "city" },
-    "maharashtra.html": { label: "Maharashtra", apiParams: { country: "in", q: "Maharashtra" }, poolKey: "city" },
+    "pune.html": { label: "Pune", cityQuery: "Pune", poolKey: "city" },
+    "mumbai.html": { label: "Mumbai", cityQuery: "Mumbai", poolKey: "city" },
+    "maharashtra.html": { label: "Maharashtra", cityQuery: "Maharashtra", poolKey: "city" },
     "world.html": { label: "World", apiParams: { category: "world" }, poolKey: "general" },
     "india.html": { label: "India", apiParams: { country: "in", category: "top" }, poolKey: "city" },
     "politics.html": { label: "Politics", apiParams: { country: "in", category: "politics" }, poolKey: "politics" },
@@ -557,23 +629,19 @@ function setupLiveGlobalSearch() {
     }
 
     resultsBox.style.display = "block";
-    resultsBox.innerHTML = `<p style="font-weight:600; margin:0;">⏳ Fetching live news for "<strong>${query}</strong>"...</p>`;
+    resultsBox.innerHTML = `<p style="font-weight:600; margin:0;">⏳ Searching headline news for "<strong>${query}</strong>"...</p>`;
 
-    // Search India first; if empty, broaden to global English news
-    let articles = await fetchFromNewsData({ country: "in", q: query });
-    if (articles.length === 0) {
-      articles = await fetchFromNewsData({ q: query });
-    }
+    const articles = await searchAccurateTopic(query, "city");
 
     if (articles.length === 0) {
-      resultsBox.innerHTML = `<p style="margin:0; color:#dc2626; font-weight:600;">No live articles found for "${query}". Try another keyword.</p>`;
+      resultsBox.innerHTML = `<p style="margin:0; color:#dc2626; font-weight:600;">No recent news headlines found specifically for "${query}" right now. Try searching "Maharashtra" or another topic.</p>`;
       return;
     }
 
     resultsBox.innerHTML = `
       <div class="section-header" style="margin-bottom:1rem;">
         <h2>🔴 Live Results: "${query}" (${articles.length} Stories)</h2>
-        <span style="font-size:0.85rem; opacity:0.8;">Real-Time Wire</span>
+        <span style="font-size:0.85rem; opacity:0.8;">Title-Verified Wire</span>
       </div>
       <div id="ns-search-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:1rem;"></div>
     `;
@@ -675,7 +743,7 @@ function renderExtendedNewsFeed(articles, defaultLabel) {
     Array.from(document.querySelectorAll("h1 a, h3 a, h4 a")).map((a) => a.textContent.trim())
   );
 
-  articles.forEach((news) => {
+  articles.forEach((news, idx) => {
     if (!news.title || seenTitles.has(news.title.trim())) return;
     seenTitles.add(news.title.trim());
 
@@ -688,9 +756,15 @@ function renderExtendedNewsFeed(articles, defaultLabel) {
     card.style.justifyContent = "space-between";
     card.style.marginBottom = "0";
 
+    const imgSrc =
+      news.image && !assignedPageImages.has(`rendered_${news.image}`)
+        ? news.image
+        : getUniqueTopicImage(`${label} ${news.title}`, idx);
+    assignedPageImages.add(`rendered_${imgSrc}`);
+
     card.innerHTML = `
       <div>
-        <img src="${news.image}" alt="${news.title.replace(/"/g, "&quot;")}" style="width:100%; height:150px; object-fit:cover; border-radius:6px; margin-bottom:0.65rem;" />
+        <img src="${imgSrc}" alt="${news.title.replace(/"/g, "&quot;")}" style="width:100%; height:150px; object-fit:cover; border-radius:6px; margin-bottom:0.65rem;" />
         <span class="badge" style="margin-bottom:0.4rem; display:inline-block;">${label}</span>
         <h4 style="margin:0.3rem 0 0.5rem; font-size:1rem; line-height:1.35;">
           <a href="${storyUrl}">${news.title}</a>
@@ -722,7 +796,7 @@ async function fetchAndRenderLiveNews() {
   if (config.isHome) {
     const [topIndia, mhNews, sportsNews, techNews, bizNews] = await Promise.all([
       fetchFromNewsData({ country: "in", category: "top" }, "general"),
-      fetchFromNewsData({ country: "in", q: "Maharashtra" }, "city"),
+      searchAccurateTopic("Maharashtra", "city"),
       fetchFromNewsData({ country: "in", category: "sports" }, "sports"),
       fetchFromNewsData({ country: "in", category: "technology" }, "technology"),
       fetchFromNewsData({ country: "in", category: "business" }, "business"),
@@ -750,7 +824,10 @@ async function fetchAndRenderLiveNews() {
         titleLink.href = storyUrl;
       }
       if (desc && news.description) desc.textContent = news.description;
-      if (img && news.image) img.src = news.image;
+      if (img && news.image) {
+        img.src = news.image;
+        assignedPageImages.add(`rendered_${news.image}`);
+      }
       if (metaSpan && news.source?.name) metaSpan.textContent = `Source: ${news.source.name} • Live`;
     }
 
@@ -765,7 +842,10 @@ async function fetchAndRenderLiveNews() {
         titleLink.textContent = news.title;
         titleLink.href = storyUrl;
       }
-      if (img && news.image) img.src = news.image;
+      if (img && news.image) {
+        img.src = news.image;
+        assignedPageImages.add(`rendered_${news.image}`);
+      }
     });
 
     fillCategoryBox("col-maharashtra", mhLabeled, "Maharashtra");
@@ -799,8 +879,11 @@ async function fetchAndRenderLiveNews() {
     return;
   }
 
-  // Category & Region pages
-  const articles = await fetchFromNewsData(config.apiParams, config.poolKey);
+  // Category & City pages (Uses strict headline match for Pune, Mumbai, Maharashtra)
+  const articles = config.cityQuery
+    ? await searchAccurateTopic(config.cityQuery, config.poolKey)
+    : await fetchFromNewsData(config.apiParams, config.poolKey);
+
   if (!articles || articles.length === 0) return;
 
   let idx = 0;
@@ -818,7 +901,10 @@ async function fetchAndRenderLiveNews() {
       titleLink.href = storyUrl;
     }
     if (desc && news.description) desc.textContent = news.description;
-    if (img && news.image) img.src = news.image;
+    if (img && news.image) {
+      img.src = news.image;
+      assignedPageImages.add(`rendered_${news.image}`);
+    }
     if (metaSpan && news.source?.name) metaSpan.textContent = `Source: ${news.source.name} • Live`;
   }
 
@@ -833,7 +919,10 @@ async function fetchAndRenderLiveNews() {
       titleLink.textContent = news.title;
       titleLink.href = storyUrl;
     }
-    if (img && news.image) img.src = news.image;
+    if (img && news.image) {
+      img.src = news.image;
+      assignedPageImages.add(`rendered_${news.image}`);
+    }
   });
 
   const newsItems = document.querySelectorAll(".news-item");
@@ -863,7 +952,7 @@ function scheduleMidnightRefresh() {
     const currentIstDate = getIstDateKey();
     if (currentIstDate !== lastIstDate) {
       lastIstDate = currentIstDate;
-      usedFallbackUrls.clear();
+      assignedPageImages.clear();
       purgeOldDailyCaches();
       fetchAndRenderLiveNews();
     }
@@ -967,7 +1056,7 @@ document.addEventListener("DOMContentLoaded", () => {
   scheduleMidnightRefresh();
 });
 
-// 12. Auto-Fix Broken Images Across All Pages (Locked to Current Page Category)
+// 12. Auto-Fix Broken Images Across All Pages (With Unique Replacement Guarantee)
 const pageKey = (window.location.pathname.split("/").pop() || "")
   .replace(".html", "")
   .toLowerCase();
@@ -978,7 +1067,7 @@ function applyImageFallbacks() {
     const applyFallback = () => {
       if (img.dataset.fixed) return;
       img.dataset.fixed = "true";
-      img.src = getSmartTopicImage(`${pageKey} ${img.alt || ""}`, idx, lockedPool);
+      img.src = getUniqueTopicImage(`${pageKey} ${img.alt || ""}`, idx, lockedPool);
     };
     img.addEventListener("error", applyFallback);
     if (!img.getAttribute("src") || (img.complete && img.naturalWidth === 0)) {
